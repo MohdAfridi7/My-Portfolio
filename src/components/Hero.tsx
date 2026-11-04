@@ -16,7 +16,7 @@ const item = {
 };
 
 export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => void; onResume: () => void; profileId: ProfileId }) {
-  const { experience, achievements, certifications, education, profile, projects } = usePortfolio();
+const { experience, achievements, education, profile, projects } = usePortfolio();
   const ref = useRef<HTMLElement>(null);
   const fine = useFinePointer();
   const { scrollTo } = useSmoothScroll();

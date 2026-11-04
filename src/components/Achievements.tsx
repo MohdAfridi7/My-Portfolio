@@ -1,10 +1,9 @@
+
 'use client';
 
-import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { usePortfolio } from '../data/PortfolioContext';
 import { EASE, SectionHeading, Tilt } from './fx';
-import { RailButtons } from './Rail';
 
 function Laurel({ side }: { side: 'l' | 'r' }) {
   return (
@@ -18,9 +17,7 @@ function Laurel({ side }: { side: 'l' | 'r' }) {
 }
 
 export default function Achievements() {
-  const { achievements, certifications } = usePortfolio();
-  const rail = useRef<HTMLDivElement>(null);
-  const issuers = Array.from(new Set(certifications.map((c) => c.issuer)));
+  const { achievements } = usePortfolio();
 
   return (
     <>
@@ -39,6 +36,7 @@ export default function Achievements() {
               <article className="relative flex h-full min-h-[340px] flex-col items-center overflow-hidden rounded-2xl bg-[radial-gradient(120%_80%_at_50%_0%,#2a1f10,#0d0b08_60%,#07070a)] px-5 pb-6 pt-8 text-center ring-1 ring-[#d9b46a]/20 transition duration-500 group-hover:ring-[#d9b46a]/60">
                 <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d9b46a]/70 to-transparent" />
                 <div aria-hidden className="absolute -top-24 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full bg-[#d9b46a]/10 blur-3xl transition duration-700 group-hover:bg-[#d9b46a]/25" />
+
                 <div className="relative flex items-center gap-1">
                   <Laurel side="l" />
                   <div className="px-1">
@@ -46,9 +44,11 @@ export default function Achievements() {
                   </div>
                   <Laurel side="r" />
                 </div>
+
                 <h3 className="relative mt-6 font-display text-[2.1rem] leading-[0.92] tracking-wide text-bone">{a.title}</h3>
                 <p className="relative mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#d9b46a]">{a.org}</p>
                 <p className="relative mt-4 text-[13px] leading-relaxed text-bone/70">{a.detail}</p>
+
                 {a.link && (
                   <a
                     href={a.link}
@@ -65,41 +65,6 @@ export default function Achievements() {
           </motion.div>
         ))}
       </div>
-
-      {/* certifications rail */}
-      {/* <div className="mt-16">
-        <div className="gutter mb-2 flex flex-wrap items-end justify-between gap-2">
-          <h3 className="font-sans text-lg font-semibold text-bone sm:text-2xl">
-            Certified <span className="text-mist">· {certifications.length} credentials</span>
-          </h3>
-          <p className="text-xs text-smoke">{issuers.join(' · ')}</p>
-        </div>
-        <div className="group/rail relative">
-          <div ref={rail} className="rail gutter flex snap-x gap-3 overflow-x-auto py-5">
-            {certifications.map((c, i) => (
-              <motion.a
-                key={c.name}
-                href={c.link}
-                target="_blank"
-                rel="noreferrer"
-                data-cursor="link"
-                className="group relative flex w-[230px] shrink-0 snap-start flex-col justify-between rounded-xl bg-ink-2 p-4 ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-white/30"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.04, ease: EASE }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{c.issuer}</span>
-                  <span className="text-sm text-smoke transition group-hover:text-bone">↗</span>
-                </div>
-                <p className="mt-6 text-sm font-medium leading-snug text-bone">{c.name}</p>
-              </motion.a>
-            ))}
-          </div>
-          <RailButtons rail={rail} />
-        </div>
-      </div> */}
     </>
   );
 }

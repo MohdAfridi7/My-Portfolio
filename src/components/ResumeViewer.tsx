@@ -7,7 +7,7 @@ import { EASE, Magnetic, SectionHeading } from './fx';
 
 /** THE FULL STORY — a designed resume preview plus view / download actions. */
 export default function ResumeSection({ onView }: { onView: () => void }) {
-  const { certifications, experience, education, profile, projects } = usePortfolio();
+const { certifications, profile, projects } = usePortfolio();
   return (
     <>
       <SectionHeading kicker="The screenplay" title="The Full Story" />
@@ -91,7 +91,7 @@ function H({ children }: { children: string }) {
 }
 
 export function ResumeSheet() {
-  const { achievements, certifications, education, experience, profile, projects, skillCategories } = usePortfolio();
+  const { achievements,  education, experience, profile, projects, skillCategories } = usePortfolio();
   return (
     <article className="relative overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#121218,#0c0c11)] p-6 ring-1 ring-white/10 sm:p-10">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-crimson-2/70 to-transparent" />
