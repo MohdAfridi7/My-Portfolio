@@ -69,7 +69,115 @@ export const experience = [
 export type Metric = { value: string; label: string };
 
 /** Poster motif illustrations available for a project (see ProjectArt in components/Poster.tsx). */
-export const MOTIFS = ['shield', 'flow', 'tenants', 'brain', 'code', 'cloud', 'rocket', 'chart', 'cart', 'mobile', 'globe', 'database', 'lock', 'chat', 'gear', 'network'] as const;
+export const MOTIFS = [
+  // Existing motifs
+  "shield",
+  "flow",
+  "tenants",
+  "brain",
+  "code",
+  "cloud",
+  "rocket",
+  "chart",
+  "cart",
+  "mobile",
+  "globe",
+  "database",
+  "lock",
+  "chat",
+  "gear",
+  "network",
+
+  // Business & SaaS
+  "briefcase",
+  "dashboard",
+  "workflow",
+  "analytics",
+  "calendar",
+  "users",
+  "handshake",
+  "target",
+
+  // LegalTech & Finance
+  "scales",
+  "landmark",
+  "coins",
+  "wallet",
+  "document",
+  "signature",
+  "bank",
+
+  // Healthcare & Wellness
+  "medical",
+  "stethoscope",
+  "heart",
+  "cross",
+  "leaf",
+  "wellness",
+
+  // E-commerce & Retail
+  "shopping",
+  "package",
+  "store",
+  "receipt",
+  "delivery",
+  "payment",
+
+  // Food & Restaurant
+  "food",
+  "chef",
+  "utensils",
+  "coffee",
+  "restaurant",
+
+  // Interior & Architecture
+  "house",
+  "building",
+  "interior",
+  "layers",
+  "design",
+  "palette",
+
+  // Jewellery & Luxury
+  "gem",
+  "diamond",
+  "crown",
+  "sparkles",
+
+  // Events & Entertainment
+  "party",
+  "ticket",
+  "calendar-event",
+  "music",
+  "camera",
+
+  // Media & News
+  "newspaper",
+  "article",
+  "megaphone",
+  "broadcast",
+
+  // Global & Institutional
+  "earth",
+  "compass",
+  "flag",
+  "government",
+  "diplomacy",
+  "leadership",
+
+  // Education & Learning
+  "graduation",
+  "book",
+  "certificate",
+  "lightbulb",
+
+  // Personal Portfolio
+  "user",
+  "terminal",
+  "monitor",
+  "layers-3",
+  "code-2",
+] as const;
 export type Motif = (typeof MOTIFS)[number];
 
 export type Project = {
